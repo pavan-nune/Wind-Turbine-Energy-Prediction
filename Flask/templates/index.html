@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Wind Energy Intelligence Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background: radial-gradient(circle at top, #1b2735, #090a0f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #e0e0e0;
+        }
+
+        .dashboard {
+            width: 900px;
+            max-width: 95%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(14px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        /* makes both top cards same height */
+        .equal-height {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 340px;
+        }
+
+        .header {
+            grid-column: span 2;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 32px;
+            color: #90caf9;
+        }
+
+        .header p {
+            margin-top: 8px;
+            font-size: 15px;
+            color: #b0bec5;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #bbdefb;
+        }
+
+        .input-group small {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 12px;
+            color: #90a4ae;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px #64b5f6;
+        }
+
+        .predict-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #42a5f5, #1e88e5);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .predict-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(66, 165, 245, 0.6);
+        }
+
+        .info-card h3 {
+            margin-top: 0;
+            color: #81d4fa;
+        }
+
+        .info-card p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #cfd8dc;
+        }
+
+        .accuracy {
+            margin-top: auto;
+            font-size: 13px;
+            color: #90caf9;
+            font-weight: bold;
+        }
+
+        .result-card {
+            grid-column: span 2;
+            text-align: center;
+            padding: 25px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, rgba(33,150,243,0.2), rgba(0,0,0,0.3));
+            border: 1px solid rgba(144,202,249,0.3);
+        }
+
+        .result-card h2 {
+            margin: 0;
+            color: #e3f2fd;
+        }
+
+        .result-card p {
+            margin-top: 10px;
+            font-size: 18px;
+            color: #90caf9;
+            font-weight: bold;
+        }
+
+        .footer {
+            grid-column: span 2;
+            text-align: center;
+            font-size: 12px;
+            color: #78909c;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Header -->
+    <div class="header">
+        <h1>🌬️ Wind Energy Intelligence System</h1>
+        <p>Machine Learning–based prediction of wind turbine power output</p>
+    </div>
+
+    <!-- Prediction Form -->
+    <div class="card equal-height">
+        <form action="/predict" method="post">
+
+            <div class="input-group">
+                <label>Wind Speed (m/s)</label>
+                <small>Typical range: 3 – 25 m/s</small>
+                <input type="number" step="0.01" name="wind_speed" required>
+            </div>
+
+            <div class="input-group">
+                <label>Theoretical Power (kWh)</label>
+                <small>Derived from turbine power curve</small>
+                <input type="number" step="0.01" name="theoretical_power" required>
+            </div>
+
+            <button class="predict-btn" type="submit">
+                Predict Energy Output
+            </button>
+
+        </form>
+    </div>
+
+    <!-- Info Card -->
+    <div class="card info-card equal-height">
+        <div>
+            <h3>📊 How It Works</h3>
+            <p>
+                This system uses a Random Forest regression model trained on historical
+                wind turbine data. The model learns complex, non-linear relationships
+                between wind speed, theoretical power, and actual energy output.
+            </p>
+
+            <p>
+                Predictions support energy forecasting, maintenance planning,
+                and smart grid integration.
+            </p>
+        </div>
+
+        <div class="accuracy">
+            Model Accuracy (R²): 0.86
+        </div>
+    </div>
+
+    <!-- Prediction Result -->
+    {% if prediction_text %}
+    <div class="result-card">
+        <h2>⚡ Prediction Result</h2>
+        <p>{{ prediction_text }}</p>
+    </div>
+    {% endif %}
+
+    <!-- Footer -->
+    <div class="footer">
+        © Machine Learning for Renewable Energy | Internship Project
+    </div>
+
+</div>
+
+</body>
+</html>
